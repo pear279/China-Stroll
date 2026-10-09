@@ -39,6 +39,10 @@ The application uses React Router with `BrowserRouter`; browser back/forward and
 
 Cloudflare Pages uses its default SPA fallback because the project has no top-level `404.html`. A catch-all `_redirects` rule is intentionally absent: Wrangler 4.127 identifies `/* /index.html 200` as an infinite loop. `apps/web/public/_routes.json` keeps `/health` and `/v1/*` in the Pages Functions routing scope, so module paths return `index.html` while API paths continue to return JSON.
 
+### Desktop mobile preview
+
+At top-level browser widths above 700px, `DevicePreview` renders the same URL inside a same-origin 390px iframe, surrounded by a centered phone frame. Nested frames render the app directly, so media queries, viewport units, fixed navigation and sheets use the actual mobile viewport without recursive previews. At 700px and below the app renders directly. The iframe delegates geolocation, microphone, camera and clipboard permissions; browser consent and existing product permission checks still apply. Desktop frame height adapts to the available window height.
+
 ### Sign-in and onboarding
 
 The single-screen landing page ("Get started") always opens first on load and refresh, guarded by an in-memory `entered` flag that resets on every boot; it is not a route, so direct module paths still render the welcome before entering. Its only entry is the "Get started" CTA, which calls `supabase.auth.signInAnonymously()` when there is no session and then routes by persisted state: a returning user with `china-stroll-trip-id` (or an already-restored trip) skips onboarding and lands on `/attractions`, while a first-time user completes a three-step onboarding — nickname (profile `display_name`), party size (`trips.traveler_count`), and trip start/end dates — whose final "Start my trip" creates the trip and navigates to `/attractions`. Because the session is persisted by Supabase and the trip id is persisted in `localStorage`, a returning user never re-enters onboarding. A local preview remains the fallback when Supabase is not configured and skips the welcome gate. The email magic-link welcome was removed.

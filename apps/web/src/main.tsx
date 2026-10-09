@@ -5,13 +5,14 @@ import "maplibre-gl/dist/maplibre-gl.css"
 import "./styles.css"
 import { App } from "./App"
 import { LocaleProvider } from "./lib/i18n"
+import { DevicePreview } from "./components/DevicePreview"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <LocaleProvider>
+    <DevicePreview><LocaleProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </LocaleProvider>
+    </LocaleProvider></DevicePreview>
   </StrictMode>,
 )

@@ -24,6 +24,11 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #f4f0e8; }
+.device-preview { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at top, #f8f4ec, #e1dacf); }
+.device-phone { position: relative; width: 410px; height: min(864px, calc(100dvh - 48px)); min-height: 480px; border: 10px solid #292723; border-radius: 42px; overflow: hidden; background: #f4f0e8; box-shadow: 0 24px 64px rgb(38 33 29 / .2), 0 0 0 1px #625d55; }
+.device-phone iframe { display: block; width: 390px; height: 100%; border: 0; background: #f4f0e8; }
+.device-loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; padding: 24px; }
+.device-loading button { padding: 12px; border: 1px solid #b33a2e; border-radius: 12px; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .55; }

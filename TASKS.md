@@ -170,6 +170,13 @@ This file is the authoritative implementation plan. A task is complete only when
   - Goal: push the accumulated local work to GitHub, rewrite the README as a complete project introduction, and confirm the production deployment serves a stable mobile link.
   - Verified: `git push` synced `main` (68 unpushed commits + the Mine/brand commit `47ee084`) to `github.com/pear279/China-Stroll`; the Git-integrated Cloudflare Pages project `china-stroll` auto-deployed commit `47ee084` as "Active". Live checks passed: `https://china-stroll.pages.dev/` → HTTP 200, `/health` → `{"status":"ok"}`, `/v1/places?locale=en` → real Supabase-backed place data, and the deployed bundle contains the Supabase URL + publishable key (account mode wired). README rewritten as a full project introduction with live link, features, stack, local dev, data pipeline, security, checks and deployment.
 
+- [x] Release ops — Restore public service and desktop phone preview (2026-10-09)
+  - Goal: restore the paused Supabase project and show the real mobile application in a 390px phone viewport on desktop.
+  - Plan: confirm live dependency failure; restore the existing database; add a same-origin desktop frame at widths above 700px; run the full build and mobile/desktop browser checks; deploy to the existing Pages production project and verify live API/routes.
+  - Acceptance: public places and anonymous sign-in respond successfully; desktop renders a centered phone with mobile navigation/sheets confined to it; 390px remains full-screen without overflow.
+  - Test: full build gate, live HTTP checks and mobile/desktop screenshots.
+  - Verified 2026-10-09: root page and `/health` were available but `/v1/places?locale=en` returned 503 because the linked Supabase project was INACTIVE. Restored that existing project to ACTIVE_HEALTHY; public API now returns HTTP 200 and 20 places; live Get started successfully signs in anonymously and opens nickname onboarding. `npm run build` passed typecheck, zero-error lint, deterministic data/image checks, 32 test files / 236 tests and Web/Functions/Worker builds. Browser screenshots at 390×844 and 1440×1000 verified no horizontal overflow, one 390px desktop iframe without recursion, and direct mobile rendering. Deployed production via Wrangler (`cbbcaeb7`), confirmed `/me` direct load returns 200 and the live desktop frame after refresh. No database schema or permission changes.
+
 ## Later Milestone
 
 - [ ] Private photo and travel records.
