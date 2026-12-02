@@ -88,6 +88,7 @@ This file is the authoritative implementation plan. A task is complete only when
   - Files: Supabase migration/RLS, Worker endpoints, Map/Mine switch, browser geolocation controller and tests.
   - Acceptance: default off; only associated members can read; switching off stops updates and revokes visibility; removed members lose access; denial and expiry states are clear.
   - Test: SQL permission tests, API tests and two-account browser test.
+  - Progress 2026-12-02: Map now exposes sharing status, revocation retry, and a shared expiry filter for markers and names. Typecheck, lint, and 237 tests passed. Mobile screenshots and two-account verification remain open.
   - Progress 2026-09-01: trip-scoped sharing preferences and one expiring current-point row per member are now protected by active-member RLS and service-role-only commands. Enable/disable and uploads serialize per trip member, preventing an overlapping upload from surviving revocation. Authenticated Worker boundaries expose enable/disable, current-point refresh, and server-filtered peer reads without changing trip versions or logging coordinates. Mine provides the default-off foreground sharing switch with permission, upload, expiry, revoke and retry states. While mounted, the shared controller refreshes peer snapshots periodically with single-flight and stale-scope guards; Map renders unexpired peer points as distinct identity markers with relative update/expiry context and never draws a member trail. Focused database, Worker, controller, Mine and Map tests plus typecheck/lint passed; final two-account browser verification remains before checking Task 9 complete.
 
 - [ ] Task 10 — Build Tools 1.0
@@ -193,3 +194,9 @@ This file is the authoritative implementation plan. A task is complete only when
 - Mobile width 390px has no horizontal overflow.
 - Main actions are keyboard accessible and do not rely on color alone.
 - Tests/build output is recorded before checking the task complete.
+
+## 2026-12-02 version optimization verification
+
+- Implemented in Tasks 5–10: keyboard focus handling for shared sheets, recommendation availability, checked-date and review notices, selected-day map stops, sharing feedback, and English service names.
+- Verified: full npm build with Wrangler logs redirected to a writable temporary path, including 237 tests, place and display-image checks, and both Cloudflare builds.
+- Open: official source recheck for the first 20 places, on-device navigation, mobile and desktop screenshots, two-account sharing, weak-network verification, and confirmation of the shipping basemap. Local preview could not bind its port and Docker was unavailable for database validation.

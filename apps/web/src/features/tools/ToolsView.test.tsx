@@ -25,8 +25,8 @@ describe("ToolsView", () => {
   it("shows categorized service hotlines with tel links", () => {
     renderInRouter(<ToolsView />)
 
-    expect(screen.getByRole("link", { name: /政务服务便民热线/ }).getAttribute("href")).toBe("tel:12345")
-    expect(screen.getByRole("link", { name: /铁路客服/ }).getAttribute("href")).toBe("tel:12306")
+    expect(screen.getByRole("link", { name: /Government Services/ }).getAttribute("href")).toBe("tel:12345")
+    expect(screen.getByRole("link", { name: /Railway Customer Service/ }).getAttribute("href")).toBe("tel:12306")
   })
 
   it("links to the Translation & AI secondary page as a single entry", () => {

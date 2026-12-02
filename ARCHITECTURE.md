@@ -152,7 +152,11 @@ The Map module renders the selected day's ordered itinerary separately from near
 
 The visual boundary remains the project-owned MapLibre/mapcn wrapper. The formal basemap tile provider, its attribution/license, and Beijing-network verification are recorded in the Package 6 acceptance checklist; the current map is a development wrapper and is not the shipping basemap.
 
+The map and itinerary list consume the same selected-day stop set for route-order display. The shared bottom sheet moves keyboard focus into the dialog, wraps tab navigation, and restores focus on close.
+
 ### Location sharing
+
+The Map entry expands sharing controls without changing consent. Its panel uses the same expiration-filtered peer points as the map and exposes a dedicated retry when server revocation fails.
 
 Mine privacy control → show associated members and sharing explanation → user enables switch → foreground geolocation permission → server stores one current point with a ten-minute expiry → RLS exposes it only to current active trip members. Turning the switch off first stops browser watches, then revokes server visibility; failed revocation remains visible and retryable while server expiry is the fallback.
 

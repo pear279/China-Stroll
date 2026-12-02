@@ -316,6 +316,13 @@ export function PlaceDetailPanel({
             </BottomSheet>
           )}
 
+          {visitInformation?.checkedAt && (
+            <p className={visitInformation.needsRecheck ? "detail-warning" : undefined}>
+              {t("detail.checkedDate", { date: visitInformation.checkedAt.slice(0, 10) })}
+              {visitInformation.needsRecheck && <> · {t("detail.confirmOfficial")}</>}
+            </p>
+          )}
+
           {detail && infoItems.length > 0 && (
             <div className="detail-info-grid">
               {infoItems.map((item) => (

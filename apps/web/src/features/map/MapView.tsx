@@ -1,4 +1,4 @@
-import { Crosshair, GripVertical, Info, LoaderCircle, MapPinOff, Navigation, ShieldCheck, X } from "lucide-react"
+import { Crosshair, GripVertical, Info, LoaderCircle, MapPinOff, Navigation, Users, X } from "lucide-react"
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import type { Coordinate, PlaceSummary, SharedMemberLocation, TripSnapshot, TripStop } from "../../../../../packages/shared/src"
 import { formatCategoryLabel, formatDurationHours } from "../../../../../packages/shared/src"
@@ -76,7 +76,7 @@ export function MapView({
         <Suspense fallback={<div className="map-shell" role="status"><LoaderCircle className="spin" aria-hidden="true" size={22} />{t("map.loadingMap")}</div>}>
           <TravelMap
             memberLocations={memberLocations}
-            stops={trip.stops}
+            stops={dayStops}
             places={places}
             selectedPlaceId={selectedPlaceId}
             userCoordinate={userCoordinate}
@@ -87,8 +87,8 @@ export function MapView({
       </div>
 
       <div className="map-function-buttons" role="group" aria-label={t("map.functions")}>
-        <button type="button" className={activeFeature === "sharing" ? "is-active" : undefined} aria-pressed={activeFeature === "sharing"} onClick={() => setActiveFeature((current) => current === "sharing" ? null : "sharing")}>
-          <ShieldCheck aria-hidden="true" size={17} />{t("map.shareLocation")}
+        <button type="button" className={activeFeature === "sharing" ? "is-active" : undefined} aria-expanded={activeFeature === "sharing"} onClick={() => setActiveFeature((current) => current === "sharing" ? null : "sharing")}>
+          <Users aria-hidden="true" size={17} /><span>{t("map.shareLocation")}<small>{t(locationSharing.status === "off" ? "map.shareShortOff" : locationSharing.status === "sharing" ? "map.shareShortOn" : locationSharing.status === "revoke-failed" ? "map.shareRetry" : "map.shareDetails")}</small></span>
         </button>
         <button type="button" className={activeFeature === "nearby" ? "is-active" : undefined} aria-pressed={activeFeature === "nearby"} onClick={() => setActiveFeature((current) => current === "nearby" ? null : "nearby")}>
           <Navigation aria-hidden="true" size={17} />{t("map.nearby")}
@@ -97,7 +97,8 @@ export function MapView({
 
       {activeFeature === "sharing" && (
         <LocationSharingPanel
-          mode="account"
+          members={memberLocations}
+          onRetryDisable={locationSharing.onRetryDisable}
           status={locationSharing.status}
           snapshot={locationSharing.snapshot}
           onEnable={locationSharing.onEnable}
@@ -389,8 +390,9 @@ function NavigationSheet({ place, onCancel }: { place: PlaceSummary; onCancel: (
   )
 }
 
-function LocationSharingPanel({ mode, status, snapshot, onEnable, onDisable }: {
-  mode: "account"
+function LocationSharingPanel({ members, status, snapshot, onEnable, onDisable, onRetryDisable }: {
+  members: SharedMemberLocation[]
+  onRetryDisable: () => Promise<void>
   status: LocationSharingControls["status"]
   snapshot: LocationSharingControls["snapshot"]
   onEnable: () => Promise<void>
@@ -401,27 +403,31 @@ function LocationSharingPanel({ mode, status, snapshot, onEnable, onDisable }: {
   const waiting = status === "loading" || status === "enabling" || status === "revoke-pending"
 
   let statusText = t("map.shareOff")
-  if (mode === "account" && status === "loading") statusText = t("map.shareChecking")
+  if (status === "loading") statusText = t("map.shareChecking")
   else if (status === "sharing") statusText = t("map.sharingWith", { n: Math.max(0, (snapshot?.activeMemberCount ?? 1) - 1) })
   else if (status === "permission-denied") statusText = t("map.shareDenied")
   else if (status === "dependency-unavailable") statusText = t("map.shareUnavailable")
   else if (status === "revoke-pending") statusText = t("map.shareRevoking")
 
+  else if (status === "enabling") statusText = t("map.shareStarting")
+  else if (status === "upload-failed") statusText = t("map.shareUploadFailed")
+  else if (status === "revoke-failed") statusText = t("map.shareRevokeFailed")
+
   return (
     <div className="map-sharing-panel">
       <div className="map-sharing-copy">
-        <ShieldCheck aria-hidden="true" size={18} />
+        <Users aria-hidden="true" size={18} />
         <div>
           <strong>{t("map.shareLocation")}</strong>
-          <p>{statusText}</p>
+          <p role="status">{statusText}</p>
         </div>
       </div>
-      <button className={checked ? "is-active" : undefined} role="switch" aria-checked={checked} disabled={waiting} onClick={() => void (checked ? onDisable() : onEnable())}>
+      {status === "revoke-failed" ? <button type="button" onClick={() => void onRetryDisable()}>{t("map.shareRetry")}</button> : <button type="button" className={checked ? "is-active" : undefined} role="switch" aria-checked={checked} disabled={waiting} onClick={() => void (checked ? onDisable() : onEnable())}>
         {checked ? t("map.shareDisable") : t("map.shareEnable")}
-      </button>
-      {snapshot?.visibleLocations && snapshot.visibleLocations.length > 0 && (
+      </button>}
+      {members.length > 0 && (
         <ul className="map-sharing-members">
-          {snapshot.visibleLocations.map((member) => <li key={member.userId}>{member.displayName}</li>)}
+          {members.map((member) => <li key={member.userId}>{member.displayName}</li>)}
         </ul>
       )}
     </div>

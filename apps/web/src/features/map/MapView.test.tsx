@@ -133,6 +133,18 @@ describe("MapView", () => {
     expect(screen.getByLabelText("Distance range")).toBeTruthy()
   })
 
+  it("offers server revocation retry without reporting sharing as off", async () => {
+    const props = createProps()
+    props.locationSharing.status = "revoke-failed"
+    render(<MapView {...props} />)
+
+    await userEvent.click(screen.getByRole("button", { name: /Share location/ }))
+    expect(screen.getByText(/last location may remain visible/)).toBeTruthy()
+    expect(screen.queryByText("Location sharing is off")).toBeNull()
+    await userEvent.click(screen.getByRole("button", { name: /^Retry turning off$/ }))
+    expect(props.locationSharing.onRetryDisable).toHaveBeenCalledOnce()
+  })
+
   it("renders unexpired member locations on the map", async () => {
     const props = createProps()
     props.locationSharing = { ...props.locationSharing, snapshot: { ...sharingSnapshot, visibleLocations: [memberPoint] } }

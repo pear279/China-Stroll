@@ -148,11 +148,11 @@ export function AttractionsView({
 
       {locationStatus === "failed" && <p className="location-unavailable" id={locationMessageId}><MapPinOff aria-hidden="true" size={15} />{t("attr.locationUnavailable")}</p>}
 
-      <button className="recommend-toggle" type="button" aria-expanded={showRecommendation} onClick={() => setShowRecommendation((current) => !current)}>
+      {placesState === "ready" && places.length > 0 && <button className="recommend-toggle" type="button" aria-expanded={showRecommendation} onClick={() => setShowRecommendation((current) => !current)}>
         <Sparkles aria-hidden="true" size={18} />
         <span>{t("attr.personalRecommend")}</span>
         {showRecommendation ? <ChevronUp aria-hidden="true" size={18} /> : <ChevronDown aria-hidden="true" size={18} />}
-      </button>
+      </button>}
 
       {showRecommendation && placesState === "ready" && places.length > 0 && (
         <RecommendationPanel

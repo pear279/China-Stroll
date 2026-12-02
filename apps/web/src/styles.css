@@ -994,3 +994,12 @@ input:focus { border-color: #b33a2e; }
 .section-add-button svg { color: #9f342a; }
 .section-add-button:active { background: #faf4ec; }
 .list-empty { margin: 0; padding: 1.1rem; border: 1px dashed #c8beaf; border-radius: 12px; color: #776e64; font-size: .82rem; line-height: 1.5; text-align: center; }
+
+.map-function-buttons button { min-width: 0; min-height: 44px; padding: .4rem; }
+.map-function-buttons button svg { flex-shrink: 0; }
+.map-function-buttons small { display: block; font-weight: 500; }
+.map-sharing-panel > button { min-height: 44px; }
+.map-sharing-members li { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 340px) {
+  .map-function-buttons { grid-template-columns: 1fr; }
+}

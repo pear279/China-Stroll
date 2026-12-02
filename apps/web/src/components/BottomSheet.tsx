@@ -1,5 +1,5 @@
 import { X } from "lucide-react"
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { useLocale } from "../lib/i18n"
 
 type BottomSheetProps = {
@@ -11,10 +11,30 @@ type BottomSheetProps = {
 
 export function BottomSheet({ open, title, onClose, children }: BottomSheetProps) {
   const { t } = useLocale()
+  const sheetRef = useRef<HTMLElement>(null)
+  const closeRef = useRef(onClose)
+  useEffect(() => { closeRef.current = onClose }, [onClose])
   useEffect(() => {
     if (!open) return
+    const sheet = sheetRef.current
+    if (!sheet) return
+    const opener = document.activeElement
+    sheet.querySelector("button")?.focus()
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
+      if (event.defaultPrevented) return
+      if (event.key === "Escape") {
+        event.preventDefault()
+        closeRef.current()
+      }
+      if (event.key !== "Tab") return
+      const controls = [...sheet.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]')]
+        .filter((control) => control.tabIndex >= 0 && !control.matches(":disabled, [hidden], [hidden] *"))
+      const boundary = event.shiftKey ? controls.at(0) : controls.at(-1)
+      if (document.activeElement === boundary || !controls.includes(document.activeElement as HTMLElement)) {
+        event.preventDefault()
+        const next = event.shiftKey ? controls.at(-1) : controls.at(0)
+        next?.focus()
+      }
     }
     document.addEventListener("keydown", onKey)
     const previousOverflow = document.body.style.overflow
@@ -22,8 +42,9 @@ export function BottomSheet({ open, title, onClose, children }: BottomSheetProps
     return () => {
       document.removeEventListener("keydown", onKey)
       document.body.style.overflow = previousOverflow
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 
@@ -33,7 +54,7 @@ export function BottomSheet({ open, title, onClose, children }: BottomSheetProps
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
-      <section className="bottom-sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <section ref={sheetRef} className="bottom-sheet" role="dialog" aria-modal="true" aria-label={title}>
         <div className="bottom-sheet-handle" aria-hidden="true" />
         <div className="bottom-sheet-heading">
           <h2>{title}</h2>

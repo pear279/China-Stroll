@@ -63,7 +63,7 @@ const hotlineCategoryKeys: Record<string, TranslationKey> = {
 }
 
 function ServiceHelpSection() {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const [activeCategory, setActiveCategory] = useState(hotlineCategories[0].label)
   const category = hotlineCategories.find((item) => item.label === activeCategory) ?? hotlineCategories[0]
 
@@ -78,9 +78,9 @@ function ServiceHelpSection() {
       <div className="hotline-items">
         {category.items.map((item) => (
           <div key={`${category.label}-${item.number}`} className="hotline-item">
-            <span className="hotline-name" title={item.label}>{item.label}</span>
+            <span className="hotline-name" title={item.label}>{locale === "zh" ? item.label : item.englishLabel}</span>
             <a className="hotline-number" href={item.href}>{item.number}</a>
-            <a className="hotline-call" href={item.href} aria-label={t("tools.callLabel", { name: item.label })}><Phone aria-hidden="true" size={15} />{t("tools.call")}</a>
+            <a className="hotline-call" href={item.href} aria-label={t("tools.callLabel", { name: locale === "zh" ? item.label : item.englishLabel })}><Phone aria-hidden="true" size={15} />{t("tools.call")}</a>
           </div>
         ))}
       </div>

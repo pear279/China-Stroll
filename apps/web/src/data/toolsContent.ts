@@ -28,33 +28,33 @@ export const paymentLinks: LinkIcon[] = [
   { label: "WeChat Pay", url: "https://pay.weixin.qq.com/" },
 ]
 
-export type HotlineCategory = { label: string; items: { label: string; number: string; href: string }[] }
+export type HotlineCategory = { label: string; items: { label: string; englishLabel: string; number: string; href: string }[] }
 
 export const hotlineCategories: HotlineCategory[] = [
   {
     label: "常用",
     items: [
-      { label: "政务服务便民热线", number: "12345", href: "tel:12345" },
-      { label: "铁路客服", number: "12306", href: "tel:12306" },
-      { label: "消费者投诉", number: "12315", href: "tel:12315" },
+      { label: "政务服务便民热线", englishLabel: "Government Services", number: "12345", href: "tel:12345" },
+      { label: "铁路客服", englishLabel: "Railway Customer Service", number: "12306", href: "tel:12306" },
+      { label: "消费者投诉", englishLabel: "Consumer Complaints", number: "12315", href: "tel:12315" },
     ],
   },
   {
     label: "景点",
     items: [
-      { label: "全国旅游服务热线", number: "12301", href: "tel:12301" },
+      { label: "全国旅游服务热线", englishLabel: "Tourism Service Hotline", number: "12301", href: "tel:12301" },
     ],
   },
   {
     label: "饭店",
     items: [
-      { label: "市场监督服务热线", number: "12315", href: "tel:12315" },
+      { label: "市场监督服务热线", englishLabel: "Market Regulation Hotline", number: "12315", href: "tel:12315" },
     ],
   },
   {
     label: "酒店",
     items: [
-      { label: "全国旅游服务热线", number: "12301", href: "tel:12301" },
+      { label: "全国旅游服务热线", englishLabel: "Tourism Service Hotline", number: "12301", href: "tel:12301" },
     ],
   },
 ]
